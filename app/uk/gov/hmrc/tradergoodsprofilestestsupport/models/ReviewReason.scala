@@ -16,17 +16,27 @@
 
 package uk.gov.hmrc.tradergoodsprofilestestsupport.models
 
-import enumeratum.{EnumEntry, PlayEnum}
+import play.api.libs.json._
 
-sealed abstract class ReviewReason(override val entryName: String) extends EnumEntry
+enum ReviewReason(val value: String) {
+  case Inadequate extends ReviewReason("inadequate")
+  case Unclear extends ReviewReason("unclear")
+  case Mismatch extends ReviewReason("mismatch")
+  case Measure extends ReviewReason("measure")
+  case Commodity extends ReviewReason("commodity")
+}
 
-object ReviewReason extends PlayEnum[ReviewReason] {
+object ReviewReason {
 
-  override val values: IndexedSeq[ReviewReason] = findValues
-
-  case object Inadequate extends ReviewReason("inadequate")
-  case object Unclear extends ReviewReason("unclear")
-  case object Mismatch extends ReviewReason("mismatch")
-  case object Measure extends ReviewReason("measure")
-  case object Commodity extends ReviewReason("commodity")
+  implicit val format: Format[ReviewReason] = Format(
+    Reads {
+      case JsString(value) =>
+        values.find(_.value == value) match {
+          case Some(reason) => JsSuccess(reason)
+          case None         => JsError("error.expected.validenumvalue")
+        }
+      case _               => JsError("error.expected.enumstring")
+    },
+    Writes(reason => JsString(reason.value))
+  )
 }

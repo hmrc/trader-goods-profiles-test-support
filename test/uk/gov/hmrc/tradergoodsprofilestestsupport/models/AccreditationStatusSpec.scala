@@ -23,13 +23,13 @@ import play.api.libs.json._
 class AccreditationStatusSpec extends AnyFreeSpec with Matchers {
 
   private val expected: Seq[(AccreditationStatus, String)] = Seq(
-    AccreditationStatus.NotRequested -> "Not Requested",
-    AccreditationStatus.Requested -> "Requested",
-    AccreditationStatus.InProgress -> "In progress",
+    AccreditationStatus.NotRequested         -> "Not Requested",
+    AccreditationStatus.Requested            -> "Requested",
+    AccreditationStatus.InProgress           -> "In progress",
     AccreditationStatus.InformationRequested -> "Information Requested",
-    AccreditationStatus.Withdrawn -> "Withdrawn",
-    AccreditationStatus.Approved -> "Approved",
-    AccreditationStatus.Rejected -> "Rejected"
+    AccreditationStatus.Withdrawn            -> "Withdrawn",
+    AccreditationStatus.Approved             -> "Approved",
+    AccreditationStatus.Rejected             -> "Rejected"
   )
 
   "AccreditationStatus" - {

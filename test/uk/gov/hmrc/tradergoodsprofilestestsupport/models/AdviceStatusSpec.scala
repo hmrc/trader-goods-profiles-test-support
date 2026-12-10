@@ -23,13 +23,13 @@ import play.api.libs.json._
 class AdviceStatusSpec extends AnyFreeSpec with Matchers {
 
   private val expected: Seq[(AdviceStatus, String)] = Seq(
-    AdviceStatus.NotRequested -> "Not Requested",
-    AdviceStatus.Requested -> "Requested",
-    AdviceStatus.InProgress -> "In progress",
-    AdviceStatus.InformationRequested -> "Information Requested",
+    AdviceStatus.NotRequested           -> "Not Requested",
+    AdviceStatus.Requested              -> "Requested",
+    AdviceStatus.InProgress             -> "In progress",
+    AdviceStatus.InformationRequested   -> "Information Requested",
     AdviceStatus.AdviceRequestWithdrawn -> "Advice request withdrawn",
-    AdviceStatus.AdviceProvided -> "Advice Provided",
-    AdviceStatus.AdviceNotProvided -> "Advice not provided"
+    AdviceStatus.AdviceProvided         -> "Advice Provided",
+    AdviceStatus.AdviceNotProvided      -> "Advice not provided"
   )
 
   "AdviceStatus" - {

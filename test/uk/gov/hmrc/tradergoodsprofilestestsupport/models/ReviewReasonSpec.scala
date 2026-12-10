@@ -24,10 +24,10 @@ class ReviewReasonSpec extends AnyFreeSpec with Matchers {
 
   private val expected: Seq[(ReviewReason, String)] = Seq(
     ReviewReason.Inadequate -> "inadequate",
-    ReviewReason.Unclear -> "unclear",
-    ReviewReason.Mismatch -> "mismatch",
-    ReviewReason.Measure -> "measure",
-    ReviewReason.Commodity -> "commodity"
+    ReviewReason.Unclear    -> "unclear",
+    ReviewReason.Mismatch   -> "mismatch",
+    ReviewReason.Measure    -> "measure",
+    ReviewReason.Commodity  -> "commodity"
   )
 
   "ReviewReason" - {

@@ -23,9 +23,9 @@ import play.api.libs.json._
 class DeclarableSpec extends AnyFreeSpec with Matchers {
 
   private val expected: Seq[(Declarable, String)] = Seq(
-    Declarable.ImmiReady -> "IMMI Ready",
+    Declarable.ImmiReady    -> "IMMI Ready",
     Declarable.ImmiNotReady -> "Not Ready For IMMI",
-    Declarable.NotReady -> "Not Ready For Use"
+    Declarable.NotReady     -> "Not Ready For Use"
   )
 
   "Declarable" - {

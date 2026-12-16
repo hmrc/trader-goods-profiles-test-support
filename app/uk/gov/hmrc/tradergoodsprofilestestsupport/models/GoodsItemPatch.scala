@@ -51,10 +51,13 @@ object GoodsItemPatch {
 
   private def translateAdviceStatus(adviceStatus: AdviceStatus): AccreditationStatus =
     adviceStatus match {
+      case AdviceStatus.NotRequested           => AccreditationStatus.NotRequested
+      case AdviceStatus.Requested              => AccreditationStatus.Requested
+      case AdviceStatus.InProgress             => AccreditationStatus.InProgress
+      case AdviceStatus.InformationRequested   => AccreditationStatus.InformationRequested
+      case AdviceStatus.AdviceRequestWithdrawn => AccreditationStatus.Withdrawn
       case AdviceStatus.AdviceProvided         => AccreditationStatus.Approved
       case AdviceStatus.AdviceNotProvided      => AccreditationStatus.Rejected
-      case AdviceStatus.AdviceRequestWithdrawn => AccreditationStatus.Withdrawn
-      case _                                   => AccreditationStatus.withName(adviceStatus.entryName)
     }
 
   implicit lazy val format: OFormat[GoodsItemPatch] = Json.format
